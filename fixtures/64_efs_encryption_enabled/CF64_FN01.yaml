@@ -1,0 +1,18 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EFS::FileSystem
+    Properties:
+      Encrypted:
+        Fn::Sub:
+        - ${Chosen}
+        - Chosen: 'false'
+Metadata:
+  SyntheticCase:
+    Id: CF64_FN01
+    Target: Target
+    RuleId: MOOLE_CR_AWS_42
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Fn::Sub constructs the value

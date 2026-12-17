@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: synthetic-repository
+      ImageTagMutability:
+        Fn::If:
+        - UseUnsafe
+        - MUTABLE
+        - IMMUTABLE
+Parameters:
+  Mode:
+    Type: String
+    Default: unsafe
+    AllowedValues:
+    - safe
+    - unsafe
+Conditions:
+  UseUnsafe:
+    Fn::Equals:
+    - Ref: Mode
+    - unsafe
+Metadata:
+  SyntheticCase:
+    Id: CF53_FN05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_51
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Parameter chooses between safe and unsafe branches

@@ -1,0 +1,36 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EKS::Cluster
+    Properties:
+      Name: synthetic-cluster
+      Version: '1.33'
+      RoleArn: arn:aws:iam::111122223333:role/SyntheticFixtureRole
+      ResourcesVpcConfig:
+        SubnetIds:
+        - subnet-0123456789abcdef0
+        - subnet-0123456789abcdef1
+        EndpointPrivateAccess: true
+        EndpointPublicAccess: true
+        PublicAccessCidrs:
+          Fn::If:
+          - UseSetting
+          - - 192.0.2.0/24
+          - Ref: AWS::NoValue
+Conditions:
+  UseSetting:
+    Fn::Equals:
+    - Fn::Select:
+      - 1
+      - - unused
+        - selected
+    - selected
+Metadata:
+  SyntheticCase:
+    Id: CF68_FP03
+    Target: Target
+    RuleId: MOOLE_CR_AWS_38
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Fn::Select selects the value

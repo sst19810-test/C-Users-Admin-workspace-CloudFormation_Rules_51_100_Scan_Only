@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EFS::FileSystem
+    Properties:
+      Encrypted: false
+    Condition: CreateTarget
+Conditions:
+  CreateTarget:
+    Fn::Equals:
+    - 'off'
+    - 'on'
+Metadata:
+  SyntheticCase:
+    Id: CF64_FP01
+    Target: Target
+    RuleId: MOOLE_CR_AWS_42
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: False resource condition

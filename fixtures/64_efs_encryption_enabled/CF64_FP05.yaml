@@ -1,0 +1,31 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EFS::FileSystem
+    Properties:
+      Encrypted:
+        Fn::If:
+        - UseUnsafe
+        - false
+        - true
+Parameters:
+  Mode:
+    Type: String
+    Default: safe
+    AllowedValues:
+    - safe
+    - unsafe
+Conditions:
+  UseUnsafe:
+    Fn::Equals:
+    - Ref: Mode
+    - unsafe
+Metadata:
+  SyntheticCase:
+    Id: CF64_FP05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_42
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Parameter chooses between safe and unsafe branches

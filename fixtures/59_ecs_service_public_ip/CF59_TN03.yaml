@@ -1,0 +1,31 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ECS::Service
+    Properties:
+      Cluster: synthetic-cluster
+      TaskDefinition: synthetic-task:1
+      LaunchType: FARGATE
+      DesiredCount: 1
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          Subnets:
+          - subnet-0123456789abcdef0
+          - subnet-0123456789abcdef1
+          SecurityGroups:
+          - sg-0123456789abcdef0
+          AssignPublicIp:
+            Ref: Setting
+Parameters:
+  Setting:
+    Type: String
+    Default: DISABLED
+Metadata:
+  SyntheticCase:
+    Id: CF59_TN03
+    Target: Target
+    RuleId: MOOLE_CR_AWS_333
+    ExpectedResult: PASSED
+    Group: TN_baseline
+    Mechanism: Parameter default

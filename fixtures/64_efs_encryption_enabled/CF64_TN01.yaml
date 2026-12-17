@@ -1,0 +1,15 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EFS::FileSystem
+    Properties:
+      Encrypted: true
+Metadata:
+  SyntheticCase:
+    Id: CF64_TN01
+    Target: Target
+    RuleId: MOOLE_CR_AWS_42
+    ExpectedResult: PASSED
+    Group: TN_baseline
+    Mechanism: Direct configuration

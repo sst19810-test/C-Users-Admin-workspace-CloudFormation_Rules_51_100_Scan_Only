@@ -1,0 +1,20 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Action: iam:CreatePolicyVersion
+          Resource: '*'
+Metadata:
+  SyntheticCase:
+    Id: CF99_TP01
+    Target: Target
+    RuleId: MOOLE_CR_AWS_286
+    ExpectedResult: FAILED
+    Group: TP_baseline
+    Mechanism: Direct configuration

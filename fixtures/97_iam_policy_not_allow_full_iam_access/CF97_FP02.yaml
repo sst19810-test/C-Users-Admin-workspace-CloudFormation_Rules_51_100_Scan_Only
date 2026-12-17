@@ -1,0 +1,20 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Deny
+          Action: iam:*
+          Resource: '*'
+Metadata:
+  SyntheticCase:
+    Id: CF97_FP02
+    Target: Target
+    RuleId: MOOLE2_CR_AWS_40
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: NotAction and effect

@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::OpenSearchService::Domain
+    Properties:
+      EngineVersion: OpenSearch_2.17
+      ClusterConfig:
+        InstanceType: t3.small.search
+        InstanceCount: 1
+      EBSOptions:
+        EBSEnabled: true
+        VolumeSize: 10
+        VolumeType: gp3
+      DomainEndpointOptions:
+        TLSSecurityPolicy: Policy-Min-TLS-1-0-2019-07
+    Condition: CreateTarget
+Conditions:
+  CreateTarget:
+    Fn::Equals:
+    - 'off'
+    - 'on'
+Metadata:
+  SyntheticCase:
+    Id: CF77_FP01
+    Target: Target
+    RuleId: MOOLE_CR_AWS_228
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: False resource condition

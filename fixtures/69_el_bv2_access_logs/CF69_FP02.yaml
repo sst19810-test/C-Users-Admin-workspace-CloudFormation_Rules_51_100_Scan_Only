@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Type: network
+      Subnets:
+      - subnet-0123456789abcdef0
+      - subnet-0123456789abcdef1
+  Listener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn:
+        Ref: Target
+      Port: 80
+      Protocol: TCP
+      DefaultActions:
+      - Type: forward
+        TargetGroupArn: arn:aws:elasticloadbalancing:us-east-1:111122223333:targetgroup/synthetic/1234567890abcdef
+Metadata:
+  SyntheticCase:
+    Id: CF69_FP02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_91
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Network load balancer listener type

@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EKS::Nodegroup
+    Properties:
+      ClusterName: synthetic-cluster
+      NodeRole: arn:aws:iam::111122223333:role/SyntheticFixtureRole
+      Subnets:
+      - subnet-0123456789abcdef0
+      - subnet-0123456789abcdef1
+      AmiType: AL2023_x86_64_STANDARD
+      RemoteAccess:
+        Ec2SshKey: synthetic-ssh-key
+        SourceSecurityGroups:
+          Fn::If:
+          - UseSetting
+          - &id001
+            Ref: AWS::NoValue
+          - *id001
+Conditions:
+  UseSetting:
+    Fn::Equals:
+    - selected
+    - selected
+Metadata:
+  SyntheticCase:
+    Id: CF66_TP05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_100
+    ExpectedResult: FAILED
+    Group: TP_baseline
+    Mechanism: Known condition selects the value

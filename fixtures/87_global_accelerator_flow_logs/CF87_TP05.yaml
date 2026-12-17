@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::GlobalAccelerator::Accelerator
+    Properties:
+      Name: synthetic-accelerator
+      Enabled: true
+      FlowLogsS3Bucket: synthetic-logs
+      FlowLogsS3Prefix: accelerator/
+      FlowLogsEnabled:
+        Fn::If:
+        - UseSetting
+        - false
+        - Ref: AWS::NoValue
+Conditions:
+  UseSetting:
+    Fn::Equals:
+    - selected
+    - selected
+Metadata:
+  SyntheticCase:
+    Id: CF87_TP05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_75
+    ExpectedResult: FAILED
+    Group: TP_baseline
+    Mechanism: Known condition selects the value

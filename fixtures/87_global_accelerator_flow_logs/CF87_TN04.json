@@ -1,0 +1,39 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Synthetic static scanner benchmark. Do not deploy.",
+  "Resources": {
+    "Target": {
+      "Type": "AWS::GlobalAccelerator::Accelerator",
+      "Properties": {
+        "Name": "synthetic-accelerator",
+        "Enabled": true,
+        "FlowLogsS3Bucket": "synthetic-logs",
+        "FlowLogsS3Prefix": "accelerator/",
+        "FlowLogsEnabled": {
+          "Fn::FindInMap": [
+            "Settings",
+            "test",
+            "Value"
+          ]
+        }
+      }
+    }
+  },
+  "Mappings": {
+    "Settings": {
+      "test": {
+        "Value": "true"
+      }
+    }
+  },
+  "Metadata": {
+    "SyntheticCase": {
+      "Id": "CF87_TN04",
+      "Target": "Target",
+      "RuleId": "MOOLE_CR_AWS_75",
+      "ExpectedResult": "PASSED",
+      "Group": "TN_baseline",
+      "Mechanism": "Mapping lookup in JSON template"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::OpenSearchService::Domain
+    Properties:
+      EngineVersion: OpenSearch_2.17
+      ClusterConfig:
+        InstanceType: t3.small.search
+        InstanceCount: 1
+      EBSOptions:
+        EBSEnabled: true
+        VolumeSize: 10
+        VolumeType: gp3
+      LogPublishingOptions:
+        AUDIT_LOGS:
+          Enabled:
+            Fn::Select:
+            - 1
+            - - unused
+              - 'true'
+          CloudWatchLogsLogGroupArn: arn:aws:logs:us-east-1:111122223333:log-group:synthetic-audit
+      AdvancedSecurityOptions:
+        Enabled: true
+        InternalUserDatabaseEnabled: false
+        MasterUserOptions:
+          MasterUserARN: arn:aws:iam::111122223333:role/SyntheticFixtureRole
+      EncryptionAtRestOptions:
+        Enabled: true
+      NodeToNodeEncryptionOptions:
+        Enabled: true
+      DomainEndpointOptions:
+        EnforceHTTPS: true
+Metadata:
+  SyntheticCase:
+    Id: CF72_FP03
+    Target: Target
+    RuleId: MOOLE_CR_AWS_317
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Fn::Select selects the value

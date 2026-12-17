@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EMR::Cluster
+    Properties:
+      Name: synthetic-emr
+      ReleaseLabel: emr-6.15.0
+      ServiceRole: EMR_DefaultRole
+      JobFlowRole: EMR_EC2_DefaultRole
+      Instances:
+        Ec2SubnetId: subnet-0123456789abcdef0
+        MasterInstanceGroup:
+          InstanceCount: 1
+          InstanceType: m5.xlarge
+        CoreInstanceGroup:
+          InstanceCount: 1
+          InstanceType: m5.xlarge
+      KerberosAttributes:
+        Realm:
+          Fn::Sub:
+          - ${Chosen}
+          - Chosen: ''
+        KdcAdminPassword: '{{resolve:secretsmanager:synthetic-kdc:SecretString:password}}'
+      SecurityConfiguration:
+        Ref: KerberosConfig
+  KerberosConfig:
+    Type: AWS::EMR::SecurityConfiguration
+    Properties:
+      Name: synthetic-kerberos
+      SecurityConfiguration:
+        AuthenticationConfiguration:
+          KerberosConfiguration:
+            Provider: ClusterDedicatedKdc
+            ClusterDedicatedKdcConfiguration:
+              TicketLifetimeInHours: 24
+Metadata:
+  SyntheticCase:
+    Id: CF82_FN01
+    Target: Target
+    RuleId: MOOLE_CR_AWS_114
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Fn::Sub constructs the value

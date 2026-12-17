@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Decoy:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-0123456789abcdef0
+      InstanceType: t3.micro
+      DisableApiTermination: true
+  Target:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-0123456789abcdef0
+      InstanceType: t3.micro
+      DisableApiTermination: false
+Metadata:
+  SyntheticCase:
+    Id: CF51_FN04
+    Target: Target
+    RuleId: MOOLE_CR_AWS_EC2_TERMINATION_PROTECTION_1
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Opposite-configured resource appears first

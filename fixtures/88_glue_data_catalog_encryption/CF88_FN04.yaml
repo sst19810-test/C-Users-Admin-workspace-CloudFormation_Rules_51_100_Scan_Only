@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Decoy:
+    Type: AWS::Glue::DataCatalogEncryptionSettings
+    Properties:
+      CatalogId: '111122223333'
+      DataCatalogEncryptionSettings:
+        EncryptionAtRest:
+          CatalogEncryptionMode: SSE-KMS
+          SseAwsKmsKeyId: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+        ConnectionPasswordEncryption:
+          ReturnConnectionPasswordEncrypted: true
+          AwsKmsKeyId: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+  Target:
+    Type: AWS::Glue::DataCatalogEncryptionSettings
+    Properties:
+      CatalogId: '111122223333'
+      DataCatalogEncryptionSettings:
+        EncryptionAtRest:
+          CatalogEncryptionMode: SSE-KMS
+          SseAwsKmsKeyId: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+        ConnectionPasswordEncryption:
+          ReturnConnectionPasswordEncrypted: false
+          AwsKmsKeyId: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+Metadata:
+  SyntheticCase:
+    Id: CF88_FN04
+    Target: Target
+    RuleId: MOOLE_CR_AWS_94
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Opposite-configured resource appears first

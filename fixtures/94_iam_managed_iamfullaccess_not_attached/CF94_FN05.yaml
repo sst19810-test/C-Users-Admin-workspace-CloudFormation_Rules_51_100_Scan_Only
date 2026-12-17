@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: ec2.amazonaws.com
+          Action: sts:AssumeRole
+      ManagedPolicyArns:
+      - Fn::If:
+        - UseUnsafe
+        - arn:aws:iam::aws:policy/IAMFullAccess
+        - arn:aws:iam::aws:policy/ReadOnlyAccess
+Parameters:
+  Mode:
+    Type: String
+    Default: unsafe
+    AllowedValues:
+    - safe
+    - unsafe
+Conditions:
+  UseUnsafe:
+    Fn::Equals:
+    - Ref: Mode
+    - unsafe
+Metadata:
+  SyntheticCase:
+    Id: CF94_FN05
+    Target: Target
+    RuleId: MOOLE2_CR_AWS_56
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Parameter chooses between safe and unsafe branches

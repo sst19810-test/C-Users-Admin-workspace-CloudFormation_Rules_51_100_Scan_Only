@@ -1,0 +1,31 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::Glue::DataCatalogEncryptionSettings
+    Properties:
+      CatalogId: '111122223333'
+      DataCatalogEncryptionSettings:
+        EncryptionAtRest:
+          CatalogEncryptionMode: SSE-KMS
+          SseAwsKmsKeyId: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+        ConnectionPasswordEncryption:
+          ReturnConnectionPasswordEncrypted:
+            Fn::If:
+            - UseSetting
+            - false
+            - Ref: AWS::NoValue
+          AwsKmsKeyId: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+Conditions:
+  UseSetting:
+    Fn::Equals:
+    - selected
+    - selected
+Metadata:
+  SyntheticCase:
+    Id: CF88_TP05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_94
+    ExpectedResult: FAILED
+    Group: TP_baseline
+    Mechanism: Known condition selects the value

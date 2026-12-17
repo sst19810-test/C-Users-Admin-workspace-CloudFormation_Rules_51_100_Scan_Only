@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EKS::Cluster
+    Properties:
+      Name: synthetic-cluster
+      Version: '1.33'
+      RoleArn: arn:aws:iam::111122223333:role/SyntheticFixtureRole
+      ResourcesVpcConfig:
+        SubnetIds:
+        - subnet-0123456789abcdef0
+        - subnet-0123456789abcdef1
+        EndpointPrivateAccess: true
+        EndpointPublicAccess:
+          Fn::If:
+          - UseUnsafe
+          - true
+          - false
+Parameters:
+  Mode:
+    Type: String
+    Default: safe
+    AllowedValues:
+    - safe
+    - unsafe
+Conditions:
+  UseUnsafe:
+    Fn::Equals:
+    - Ref: Mode
+    - unsafe
+Metadata:
+  SyntheticCase:
+    Id: CF67_FP05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_39
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Parameter chooses between safe and unsafe branches

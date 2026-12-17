@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::Glue::Job
+    Properties:
+      Name: synthetic-job
+      Role: arn:aws:iam::111122223333:role/SyntheticFixtureRole
+      Command:
+        Name: glueetl
+        ScriptLocation: s3://synthetic-scripts/job.py
+      SecurityConfiguration:
+        Fn::If:
+        - IncludeSetting
+        - Ref: GlueSecurity
+        - Ref: AWS::NoValue
+  GlueSecurity:
+    Type: AWS::Glue::SecurityConfiguration
+    Properties:
+      Name: synthetic-glue-security
+      EncryptionConfiguration:
+        CloudWatchEncryption:
+          CloudWatchEncryptionMode: SSE-KMS
+          KmsKeyArn: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+        JobBookmarksEncryption:
+          JobBookmarksEncryptionMode: CSE-KMS
+          KmsKeyArn: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+        S3Encryptions:
+        - S3EncryptionMode: SSE-KMS
+          KmsKeyArn: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+Conditions:
+  IncludeSetting:
+    Fn::Not:
+    - Fn::Equals:
+      - 'yes'
+      - 'no'
+Metadata:
+  SyntheticCase:
+    Id: CF90_TN02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_195
+    ExpectedResult: PASSED
+    Group: TN_baseline
+    Mechanism: Quoted Boolean or equivalent expression

@@ -1,0 +1,29 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Action: s3:GetObject
+          Resource:
+            Fn::If:
+            - UseSetting
+            - arn:aws:s3:::synthetic-data/*
+            - Ref: AWS::NoValue
+Conditions:
+  UseSetting:
+    Fn::Equals:
+    - selected
+    - selected
+Metadata:
+  SyntheticCase:
+    Id: CF100_TN05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_355
+    ExpectedResult: PASSED
+    Group: TN_baseline
+    Mechanism: Known condition selects the value

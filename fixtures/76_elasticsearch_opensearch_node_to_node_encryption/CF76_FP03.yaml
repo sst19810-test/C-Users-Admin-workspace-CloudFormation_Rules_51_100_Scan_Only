@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::OpenSearchService::Domain
+    Properties:
+      EngineVersion: OpenSearch_2.17
+      ClusterConfig:
+        InstanceType: t3.small.search
+        InstanceCount: 1
+      EBSOptions:
+        EBSEnabled: true
+        VolumeSize: 10
+        VolumeType: gp3
+      NodeToNodeEncryptionOptions:
+        Enabled:
+          Fn::Select:
+          - 1
+          - - unused
+            - 'true'
+Metadata:
+  SyntheticCase:
+    Id: CF76_FP03
+    Target: Target
+    RuleId: MOOLE_CR_AWS_6
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Fn::Select selects the value

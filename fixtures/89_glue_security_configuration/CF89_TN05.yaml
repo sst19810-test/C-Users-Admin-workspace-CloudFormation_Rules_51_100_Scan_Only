@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::Glue::SecurityConfiguration
+    Properties:
+      Name: synthetic-glue-security
+      EncryptionConfiguration:
+        CloudWatchEncryption:
+          CloudWatchEncryptionMode:
+            Fn::If:
+            - UseSetting
+            - SSE-KMS
+            - Ref: AWS::NoValue
+          KmsKeyArn: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+        JobBookmarksEncryption:
+          JobBookmarksEncryptionMode: CSE-KMS
+          KmsKeyArn: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+        S3Encryptions:
+        - S3EncryptionMode: SSE-KMS
+          KmsKeyArn: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+Conditions:
+  UseSetting:
+    Fn::Equals:
+    - selected
+    - selected
+Metadata:
+  SyntheticCase:
+    Id: CF89_TN05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_99
+    ExpectedResult: PASSED
+    Group: TN_baseline
+    Mechanism: Known condition selects the value

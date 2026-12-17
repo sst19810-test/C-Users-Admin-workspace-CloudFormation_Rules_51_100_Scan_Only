@@ -1,0 +1,45 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Synthetic static scanner benchmark. Do not deploy.",
+  "Resources": {
+    "Target": {
+      "Type": "AWS::Glue::DataCatalogEncryptionSettings",
+      "Properties": {
+        "CatalogId": "111122223333",
+        "DataCatalogEncryptionSettings": {
+          "EncryptionAtRest": {
+            "CatalogEncryptionMode": "SSE-KMS",
+            "SseAwsKmsKeyId": "arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555"
+          },
+          "ConnectionPasswordEncryption": {
+            "ReturnConnectionPasswordEncrypted": {
+              "Fn::FindInMap": [
+                "Settings",
+                "test",
+                "Value"
+              ]
+            },
+            "AwsKmsKeyId": "arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555"
+          }
+        }
+      }
+    }
+  },
+  "Mappings": {
+    "Settings": {
+      "test": {
+        "Value": "true"
+      }
+    }
+  },
+  "Metadata": {
+    "SyntheticCase": {
+      "Id": "CF88_TN04",
+      "Target": "Target",
+      "RuleId": "MOOLE_CR_AWS_94",
+      "ExpectedResult": "PASSED",
+      "Group": "TN_baseline",
+      "Mechanism": "Mapping lookup in JSON template"
+    }
+  }
+}

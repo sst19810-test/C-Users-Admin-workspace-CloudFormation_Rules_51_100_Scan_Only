@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EKS::Cluster
+    Properties:
+      Name: synthetic-cluster
+      Version: '1.33'
+      RoleArn: arn:aws:iam::111122223333:role/SyntheticFixtureRole
+      ResourcesVpcConfig:
+        SubnetIds:
+        - subnet-0123456789abcdef0
+        - subnet-0123456789abcdef1
+        EndpointPrivateAccess: true
+        EndpointPublicAccess: true
+        PublicAccessCidrs:
+        - 0.0.0.0/1
+        - 128.0.0.0/1
+Metadata:
+  SyntheticCase:
+    Id: CF68_FN02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_38
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Combined CIDRs and endpoint applicability

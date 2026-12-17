@@ -1,0 +1,20 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: synthetic-repository
+      ImageTagMutability:
+        Fn::Select:
+        - 1
+        - - unused
+          - MUTABLE
+Metadata:
+  SyntheticCase:
+    Id: CF53_FN03
+    Target: Target
+    RuleId: MOOLE_CR_AWS_51
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Fn::Select selects the value

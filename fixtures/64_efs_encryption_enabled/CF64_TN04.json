@@ -1,0 +1,35 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Synthetic static scanner benchmark. Do not deploy.",
+  "Resources": {
+    "Target": {
+      "Type": "AWS::EFS::FileSystem",
+      "Properties": {
+        "Encrypted": {
+          "Fn::FindInMap": [
+            "Settings",
+            "test",
+            "Value"
+          ]
+        }
+      }
+    }
+  },
+  "Mappings": {
+    "Settings": {
+      "test": {
+        "Value": "true"
+      }
+    }
+  },
+  "Metadata": {
+    "SyntheticCase": {
+      "Id": "CF64_TN04",
+      "Target": "Target",
+      "RuleId": "MOOLE_CR_AWS_42",
+      "ExpectedResult": "PASSED",
+      "Group": "TN_baseline",
+      "Mechanism": "Mapping lookup in JSON template"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Action:
+            Fn::Sub:
+            - ${Chosen}
+            - Chosen: iam:AttachUserPolicy
+          Resource: '*'
+Metadata:
+  SyntheticCase:
+    Id: CF98_FN01
+    Target: Target
+    RuleId: MOOLE_CR_AWS_289
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Fn::Sub constructs the value

@@ -1,0 +1,35 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: synthetic-repository
+      RepositoryPolicyText:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Action: ecr:BatchGetImage
+          Resource: '*'
+          Principal:
+            Fn::If:
+            - UseSetting
+            - AWS: arn:aws:iam::111122223333:role/SyntheticFixtureRole
+            - Ref: AWS::NoValue
+Parameters:
+  Selector:
+    Type: String
+    Default: selected
+Conditions:
+  UseSetting:
+    Fn::Equals:
+    - Ref: Selector
+    - selected
+Metadata:
+  SyntheticCase:
+    Id: CF54_TN03
+    Target: Target
+    RuleId: MOOLE_CR_AWS_32
+    ExpectedResult: PASSED
+    Group: TN_baseline
+    Mechanism: Parameter default

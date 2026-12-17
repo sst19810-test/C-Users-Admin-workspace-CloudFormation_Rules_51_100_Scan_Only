@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Decoy:
+    Type: AWS::GlobalAccelerator::Accelerator
+    Properties:
+      Name: synthetic-accelerator-decoy
+      Enabled: true
+      FlowLogsS3Bucket: synthetic-logs
+      FlowLogsS3Prefix: accelerator/
+      FlowLogsEnabled: true
+  Target:
+    Type: AWS::GlobalAccelerator::Accelerator
+    Properties:
+      Name: synthetic-accelerator
+      Enabled: true
+      FlowLogsS3Bucket: synthetic-logs
+      FlowLogsS3Prefix: accelerator/
+      FlowLogsEnabled: false
+Metadata:
+  SyntheticCase:
+    Id: CF87_FN04
+    Target: Target
+    RuleId: MOOLE_CR_AWS_75
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Opposite-configured resource appears first

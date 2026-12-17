@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ElastiCache::ReplicationGroup
+    Properties:
+      ReplicationGroupDescription: Synthetic cache
+      Engine: redis
+      EngineVersion: '7.1'
+      CacheNodeType: cache.t3.small
+      NumCacheClusters: 1
+      CacheSubnetGroupName: synthetic-cache-subnets
+      AtRestEncryptionEnabled: true
+      KmsKeyId: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+Metadata:
+  SyntheticCase:
+    Id: CF70_FP02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_29
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Storage encryption default and KMS

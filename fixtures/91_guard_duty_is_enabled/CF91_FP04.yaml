@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Decoy:
+    Type: AWS::Organizations::Policy
+    Properties:
+      Name: synthetic-guardduty-decoy
+      Type: GUARDDUTY_POLICY
+      TargetIds:
+      - '111122223333'
+      Content:
+        guardduty:
+          enablement:
+            default:
+              foundational:
+                status:
+                  '@@assign': disabled
+  Target:
+    Type: AWS::Organizations::Policy
+    Properties:
+      Name: synthetic-guardduty
+      Type: GUARDDUTY_POLICY
+      TargetIds:
+      - '111122223333'
+      Content:
+        guardduty:
+          enablement:
+            default:
+              foundational:
+                status:
+                  '@@assign': enabled
+Metadata:
+  SyntheticCase:
+    Id: CF91_FP04
+    Target: Target
+    RuleId: MOOLE2_CR_AWS_3
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Opposite-configured resource appears first

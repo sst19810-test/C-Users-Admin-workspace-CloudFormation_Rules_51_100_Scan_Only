@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ElasticLoadBalancing::LoadBalancer
+    Properties:
+      AvailabilityZones:
+      - us-east-1a
+      - us-east-1b
+      Listeners:
+      - LoadBalancerPort: 443
+        InstancePort: 80
+        Protocol: HTTPS
+        InstanceProtocol: HTTP
+        SSLCertificateId: arn:aws:acm:us-east-1:111122223333:certificate/11111111-2222-3333-4444-555555555555
+      AccessLoggingPolicy:
+        Enabled:
+          Ref: Setting
+        S3BucketName: synthetic-elb-logs
+        EmitInterval: 5
+Parameters:
+  Setting:
+    Type: String
+    Default: 'false'
+Metadata:
+  SyntheticCase:
+    Id: CF78_TP03
+    Target: Target
+    RuleId: MOOLE_CR_AWS_92
+    ExpectedResult: FAILED
+    Group: TP_baseline
+    Mechanism: Parameter default

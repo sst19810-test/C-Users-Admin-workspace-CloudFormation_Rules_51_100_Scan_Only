@@ -1,0 +1,46 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Synthetic static scanner benchmark. Do not deploy.",
+  "Resources": {
+    "Target": {
+      "Type": "AWS::ECR::Repository",
+      "Properties": {
+        "RepositoryName": "synthetic-repository",
+        "RepositoryPolicyText": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "ecr:BatchGetImage",
+              "Resource": "*",
+              "Principal": {
+                "Fn::FindInMap": [
+                  "Settings",
+                  "test",
+                  "Value"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Mappings": {
+    "Settings": {
+      "test": {
+        "Value": "*"
+      }
+    }
+  },
+  "Metadata": {
+    "SyntheticCase": {
+      "Id": "CF54_TP04",
+      "Target": "Target",
+      "RuleId": "MOOLE_CR_AWS_32",
+      "ExpectedResult": "FAILED",
+      "Group": "TP_baseline",
+      "Mechanism": "Mapping lookup in JSON template"
+    }
+  }
+}

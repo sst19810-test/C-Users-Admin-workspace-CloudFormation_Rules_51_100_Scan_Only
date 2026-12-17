@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      ContainerDefinitions:
+      - Name: app
+        Image: public.ecr.aws/docker/library/busybox:1.36
+        Essential: true
+        Memory: 128
+        Environment:
+        - Name: LOG_LEVEL
+          Value: INFO
+      - Name: worker
+        Image: public.ecr.aws/docker/library/busybox:1.36
+        Memory: 128
+        Environment:
+        - Name: CLIENT_SECRET
+          Value: SyntheticOnly-SecondSecret-9vQ2sT
+      RequiresCompatibilities:
+      - EC2
+      NetworkMode: bridge
+      RuntimePlatform:
+        OperatingSystemFamily: LINUX
+Metadata:
+  SyntheticCase:
+    Id: CF56_FN02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_ECS_ENVIRONMENT_SECRETS_1
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Secret source and later container

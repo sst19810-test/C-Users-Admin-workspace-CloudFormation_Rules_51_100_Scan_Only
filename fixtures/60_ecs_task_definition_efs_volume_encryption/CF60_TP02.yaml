@@ -1,0 +1,37 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      ContainerDefinitions:
+      - Name: app
+        Image: public.ecr.aws/docker/library/busybox:1.36
+        Essential: true
+        Memory: 128
+        MountPoints:
+        - SourceVolume: shared
+          ContainerPath: /data
+          ReadOnly: false
+      RequiresCompatibilities:
+      - EC2
+      NetworkMode: bridge
+      RuntimePlatform:
+        OperatingSystemFamily: LINUX
+      Volumes:
+      - Name: shared
+        EFSVolumeConfiguration:
+          FilesystemId: fs-0123456789abcdef0
+          TransitEncryption:
+            Fn::Join:
+            - ''
+            - - DISABLED
+              - ''
+Metadata:
+  SyntheticCase:
+    Id: CF60_TP02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_97
+    ExpectedResult: FAILED
+    Group: TP_baseline
+    Mechanism: Quoted Boolean or equivalent expression

@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ElastiCache::ReplicationGroup
+    Properties:
+      ReplicationGroupDescription: Synthetic cache
+      Engine: redis
+      EngineVersion: '7.1'
+      CacheNodeType: cache.t3.small
+      NumCacheClusters: 1
+      CacheSubnetGroupName: synthetic-cache-subnets
+      AtRestEncryptionEnabled: true
+Metadata:
+  SyntheticCase:
+    Id: CF70_TN01
+    Target: Target
+    RuleId: MOOLE_CR_AWS_29
+    ExpectedResult: PASSED
+    Group: TN_baseline
+    Mechanism: Direct configuration

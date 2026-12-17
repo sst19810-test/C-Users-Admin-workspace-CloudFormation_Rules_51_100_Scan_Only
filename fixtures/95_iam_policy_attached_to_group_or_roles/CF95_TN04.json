@@ -1,0 +1,67 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Synthetic static scanner benchmark. Do not deploy.",
+  "Resources": {
+    "Target": {
+      "Type": "AWS::IAM::Policy",
+      "Properties": {
+        "PolicyName": "synthetic-policy",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Action": "s3:GetObject",
+              "Resource": "*"
+            }
+          ]
+        },
+        "Roles": [
+          "SyntheticRole"
+        ],
+        "Users": {
+          "Fn::If": [
+            "UseSetting",
+            {
+              "Ref": "AWS::NoValue"
+            },
+            {
+              "Ref": "AWS::NoValue"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Mappings": {
+    "Selectors": {
+      "test": {
+        "Value": "selected"
+      }
+    }
+  },
+  "Conditions": {
+    "UseSetting": {
+      "Fn::Equals": [
+        {
+          "Fn::FindInMap": [
+            "Selectors",
+            "test",
+            "Value"
+          ]
+        },
+        "selected"
+      ]
+    }
+  },
+  "Metadata": {
+    "SyntheticCase": {
+      "Id": "CF95_TN04",
+      "Target": "Target",
+      "RuleId": "MOOLE_CR_AWS_40",
+      "ExpectedResult": "PASSED",
+      "Group": "TN_baseline",
+      "Mechanism": "Mapping lookup in JSON template"
+    }
+  }
+}

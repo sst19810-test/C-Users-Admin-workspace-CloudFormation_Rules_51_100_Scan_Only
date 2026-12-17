@@ -1,0 +1,18 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EFS::AccessPoint
+    Properties:
+      FileSystemId: fs-0123456789abcdef0
+      PosixUser:
+        Uid: '0'
+        Gid: '0'
+Metadata:
+  SyntheticCase:
+    Id: CF63_FP02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_330
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Enforced identity versus directory owner

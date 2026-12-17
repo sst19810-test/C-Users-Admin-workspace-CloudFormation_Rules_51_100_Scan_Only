@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      ContainerDefinitions:
+      - Name: app
+        Image: public.ecr.aws/docker/library/busybox:1.36
+        Essential: true
+        Memory: 128
+        Privileged:
+          Fn::Sub:
+          - ${Chosen}
+          - Chosen: 'true'
+      RequiresCompatibilities:
+      - EC2
+      NetworkMode: bridge
+      RuntimePlatform:
+        OperatingSystemFamily: LINUX
+Metadata:
+  SyntheticCase:
+    Id: CF57_FN01
+    Target: Target
+    RuleId: MOOLE_CR_AWS_334
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Fn::Sub constructs the value

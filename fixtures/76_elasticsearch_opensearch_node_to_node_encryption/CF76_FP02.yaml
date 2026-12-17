@@ -1,0 +1,24 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::Elasticsearch::Domain
+    Properties:
+      EBSOptions:
+        EBSEnabled: true
+        VolumeSize: 10
+        VolumeType: gp3
+      NodeToNodeEncryptionOptions:
+        Enabled: true
+      ElasticsearchVersion: '7.10'
+      ElasticsearchClusterConfig:
+        InstanceType: m5.large.elasticsearch
+        InstanceCount: 1
+Metadata:
+  SyntheticCase:
+    Id: CF76_FP02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_6
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Legacy Elasticsearch resource

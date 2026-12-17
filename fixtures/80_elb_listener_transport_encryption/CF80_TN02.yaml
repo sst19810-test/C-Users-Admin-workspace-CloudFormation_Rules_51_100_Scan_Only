@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ElasticLoadBalancing::LoadBalancer
+    Properties:
+      AvailabilityZones:
+      - us-east-1a
+      - us-east-1b
+      Listeners:
+      - LoadBalancerPort: 443
+        InstancePort: 80
+        Protocol:
+          Fn::Join:
+          - ''
+          - - HTTPS
+            - ''
+        InstanceProtocol: HTTP
+        SSLCertificateId:
+          Fn::If:
+          - CertificateTarget
+          - arn:aws:acm:us-east-1:111122223333:certificate/11111111-2222-3333-4444-555555555555
+          - Ref: AWS::NoValue
+Conditions:
+  CertificateTarget:
+    Fn::Equals:
+    - Fn::Join:
+      - ''
+      - - HTTPS
+        - ''
+    - HTTPS
+Metadata:
+  SyntheticCase:
+    Id: CF80_TN02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_376
+    ExpectedResult: PASSED
+    Group: TN_baseline
+    Mechanism: Quoted Boolean or equivalent expression

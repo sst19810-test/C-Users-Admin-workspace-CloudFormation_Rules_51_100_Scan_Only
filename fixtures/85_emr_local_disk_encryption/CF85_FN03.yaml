@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EMR::SecurityConfiguration
+    Properties:
+      Name: synthetic-emr-security
+      SecurityConfiguration:
+        EncryptionConfiguration:
+          EnableAtRestEncryption:
+            Fn::Select:
+            - 1
+            - - true
+              - false
+          EnableInTransitEncryption: true
+          AtRestEncryptionConfiguration:
+            S3EncryptionConfiguration:
+              EncryptionMode: SSE-S3
+            LocalDiskEncryptionConfiguration:
+              EncryptionKeyProviderType: AwsKms
+              AwsKmsKey: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+              EnableEbsEncryption: true
+          InTransitEncryptionConfiguration:
+            TLSCertificateConfiguration:
+              CertificateProviderType: PEM
+              S3Object: s3://synthetic-certificates/emr.zip
+Metadata:
+  SyntheticCase:
+    Id: CF85_FN03
+    Target: Target
+    RuleId: MOOLE_CR_AWS_349
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Fn::Select selects the value

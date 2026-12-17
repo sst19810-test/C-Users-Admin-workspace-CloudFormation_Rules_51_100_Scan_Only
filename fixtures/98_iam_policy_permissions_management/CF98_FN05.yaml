@@ -1,0 +1,36 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Action:
+            Fn::If:
+            - UseUnsafe
+            - iam:AttachUserPolicy
+            - s3:ListAllMyBuckets
+          Resource: '*'
+Parameters:
+  Mode:
+    Type: String
+    Default: unsafe
+    AllowedValues:
+    - safe
+    - unsafe
+Conditions:
+  UseUnsafe:
+    Fn::Equals:
+    - Ref: Mode
+    - unsafe
+Metadata:
+  SyntheticCase:
+    Id: CF98_FN05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_289
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Parameter chooses between safe and unsafe branches

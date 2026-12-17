@@ -1,0 +1,18 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::GuardDuty::Detector
+    Properties:
+      Enable:
+        Fn::Sub:
+        - ${Chosen}
+        - Chosen: 'false'
+Metadata:
+  SyntheticCase:
+    Id: CF92_FN01
+    Target: Target
+    RuleId: MOOLE_CR_AWS_238
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Fn::Sub constructs the value

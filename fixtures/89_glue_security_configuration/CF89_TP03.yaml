@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::Glue::SecurityConfiguration
+    Properties:
+      Name: synthetic-glue-security
+      EncryptionConfiguration:
+        CloudWatchEncryption:
+          CloudWatchEncryptionMode:
+            Ref: Setting
+          KmsKeyArn: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+        JobBookmarksEncryption:
+          JobBookmarksEncryptionMode: CSE-KMS
+          KmsKeyArn: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+        S3Encryptions:
+        - S3EncryptionMode: SSE-KMS
+          KmsKeyArn: arn:aws:kms:us-east-1:111122223333:key/11111111-2222-3333-4444-555555555555
+Parameters:
+  Setting:
+    Type: String
+    Default: DISABLED
+Metadata:
+  SyntheticCase:
+    Id: CF89_TP03
+    Target: Target
+    RuleId: MOOLE_CR_AWS_99
+    ExpectedResult: FAILED
+    Group: TP_baseline
+    Mechanism: Parameter default

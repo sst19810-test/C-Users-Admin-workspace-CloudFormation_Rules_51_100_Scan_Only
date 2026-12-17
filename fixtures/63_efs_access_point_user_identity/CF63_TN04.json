@@ -1,0 +1,55 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Synthetic static scanner benchmark. Do not deploy.",
+  "Resources": {
+    "Target": {
+      "Type": "AWS::EFS::AccessPoint",
+      "Properties": {
+        "FileSystemId": "fs-0123456789abcdef0",
+        "PosixUser": {
+          "Fn::If": [
+            "UseSetting",
+            {
+              "Uid": "1000",
+              "Gid": "1000"
+            },
+            {
+              "Ref": "AWS::NoValue"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Mappings": {
+    "Selectors": {
+      "test": {
+        "Value": "selected"
+      }
+    }
+  },
+  "Conditions": {
+    "UseSetting": {
+      "Fn::Equals": [
+        {
+          "Fn::FindInMap": [
+            "Selectors",
+            "test",
+            "Value"
+          ]
+        },
+        "selected"
+      ]
+    }
+  },
+  "Metadata": {
+    "SyntheticCase": {
+      "Id": "CF63_TN04",
+      "Target": "Target",
+      "RuleId": "MOOLE_CR_AWS_330",
+      "ExpectedResult": "PASSED",
+      "Group": "TN_baseline",
+      "Mechanism": "Mapping lookup in JSON template"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Decoy:
+    Type: AWS::ElasticLoadBalancing::LoadBalancer
+    Properties:
+      AvailabilityZones:
+      - us-east-1a
+      - us-east-1b
+      Listeners:
+      - LoadBalancerPort: 443
+        InstancePort: 80
+        Protocol: HTTPS
+        InstanceProtocol: HTTP
+        SSLCertificateId: arn:aws:acm:us-east-1:111122223333:certificate/11111111-2222-3333-4444-555555555555
+  Target:
+    Type: AWS::ElasticLoadBalancing::LoadBalancer
+    Properties:
+      AvailabilityZones:
+      - us-east-1a
+      - us-east-1b
+      Listeners:
+      - LoadBalancerPort: 443
+        InstancePort: 80
+        Protocol: HTTP
+        InstanceProtocol: HTTP
+Metadata:
+  SyntheticCase:
+    Id: CF80_FN04
+    Target: Target
+    RuleId: MOOLE_CR_AWS_376
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Opposite-configured resource appears first

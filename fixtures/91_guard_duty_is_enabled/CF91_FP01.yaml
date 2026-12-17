@@ -1,0 +1,31 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::Organizations::Policy
+    Properties:
+      Name: synthetic-guardduty
+      Type: GUARDDUTY_POLICY
+      TargetIds:
+      - '111122223333'
+      Content:
+        guardduty:
+          enablement:
+            default:
+              foundational:
+                status:
+                  '@@assign': disabled
+    Condition: CreateTarget
+Conditions:
+  CreateTarget:
+    Fn::Equals:
+    - 'off'
+    - 'on'
+Metadata:
+  SyntheticCase:
+    Id: CF91_FP01
+    Target: Target
+    RuleId: MOOLE2_CR_AWS_3
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: False resource condition

@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-0123456789abcdef0
+      InstanceType: t3.micro
+      DisableApiTermination:
+        Fn::If:
+        - UseSetting
+        - false
+        - Ref: AWS::NoValue
+Conditions:
+  UseSetting:
+    Fn::Equals:
+    - selected
+    - selected
+Metadata:
+  SyntheticCase:
+    Id: CF51_TP05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_EC2_TERMINATION_PROTECTION_1
+    ExpectedResult: FAILED
+    Group: TP_baseline
+    Mechanism: Known condition selects the value

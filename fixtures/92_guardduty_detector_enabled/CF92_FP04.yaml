@@ -1,0 +1,19 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Decoy:
+    Type: AWS::GuardDuty::Detector
+    Properties:
+      Enable: false
+  Target:
+    Type: AWS::GuardDuty::Detector
+    Properties:
+      Enable: true
+Metadata:
+  SyntheticCase:
+    Id: CF92_FP04
+    Target: Target
+    RuleId: MOOLE_CR_AWS_238
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Opposite-configured resource appears first

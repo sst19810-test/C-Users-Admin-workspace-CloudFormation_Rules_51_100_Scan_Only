@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EFS::AccessPoint
+    Properties:
+      FileSystemId: fs-0123456789abcdef0
+      RootDirectory:
+        Path:
+          Fn::Join:
+          - ''
+          - - /application
+            - ''
+Metadata:
+  SyntheticCase:
+    Id: CF62_TN02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_329
+    ExpectedResult: PASSED
+    Group: TN_baseline
+    Mechanism: Quoted Boolean or equivalent expression

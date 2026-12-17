@@ -1,0 +1,50 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ElasticLoadBalancing::LoadBalancer
+    Properties:
+      AvailabilityZones:
+      - us-east-1a
+      - us-east-1b
+      Listeners:
+      - LoadBalancerPort: 443
+        InstancePort: 80
+        Protocol:
+          Fn::If:
+          - UseUnsafe
+          - HTTP
+          - HTTPS
+        InstanceProtocol: HTTP
+        SSLCertificateId:
+          Fn::If:
+          - CertificateTarget
+          - arn:aws:acm:us-east-1:111122223333:certificate/11111111-2222-3333-4444-555555555555
+          - Ref: AWS::NoValue
+Parameters:
+  Mode:
+    Type: String
+    Default: safe
+    AllowedValues:
+    - safe
+    - unsafe
+Conditions:
+  UseUnsafe:
+    Fn::Equals:
+    - Ref: Mode
+    - unsafe
+  CertificateTarget:
+    Fn::Equals:
+    - Fn::If:
+      - UseUnsafe
+      - HTTP
+      - HTTPS
+    - HTTPS
+Metadata:
+  SyntheticCase:
+    Id: CF80_FP05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_376
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Parameter chooses between safe and unsafe branches

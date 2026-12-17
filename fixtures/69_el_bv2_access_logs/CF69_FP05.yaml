@@ -1,0 +1,39 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Type: application
+      Subnets:
+      - subnet-0123456789abcdef0
+      - subnet-0123456789abcdef1
+      LoadBalancerAttributes:
+      - Key: access_logs.s3.enabled
+        Value:
+          Fn::If:
+          - UseUnsafe
+          - 'false'
+          - 'true'
+      - Key: access_logs.s3.bucket
+        Value: synthetic-elb-logs
+Parameters:
+  Mode:
+    Type: String
+    Default: safe
+    AllowedValues:
+    - safe
+    - unsafe
+Conditions:
+  UseUnsafe:
+    Fn::Equals:
+    - Ref: Mode
+    - unsafe
+Metadata:
+  SyntheticCase:
+    Id: CF69_FP05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_91
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Parameter chooses between safe and unsafe branches

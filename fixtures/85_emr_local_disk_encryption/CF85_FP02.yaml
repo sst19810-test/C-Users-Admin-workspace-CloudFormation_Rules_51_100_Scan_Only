@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::EMR::SecurityConfiguration
+    Properties:
+      Name: synthetic-emr-security
+      SecurityConfiguration:
+        EncryptionConfiguration:
+          EnableAtRestEncryption: true
+          EnableInTransitEncryption: true
+          AtRestEncryptionConfiguration:
+            S3EncryptionConfiguration:
+              EncryptionMode: SSE-S3
+            LocalDiskEncryptionConfiguration:
+              EncryptionKeyProviderType: Custom
+              S3Object: s3://synthetic-keys/provider.jar
+              EncryptionKeyProviderClass: com.example.KeyProvider
+          InTransitEncryptionConfiguration:
+            TLSCertificateConfiguration:
+              CertificateProviderType: PEM
+              S3Object: s3://synthetic-certificates/emr.zip
+Metadata:
+  SyntheticCase:
+    Id: CF85_FP02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_349
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: EMR provider or omitted flag

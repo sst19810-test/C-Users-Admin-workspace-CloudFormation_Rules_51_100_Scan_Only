@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Action: s3:ListAllMyBuckets
+          Resource: '*'
+        - Effect: Allow
+          Action: iam:CreatePolicyVersion
+          Resource: '*'
+Metadata:
+  SyntheticCase:
+    Id: CF99_FN02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_286
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Later grant or effective explicit Deny

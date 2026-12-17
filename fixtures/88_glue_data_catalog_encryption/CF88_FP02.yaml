@@ -1,0 +1,20 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::Glue::DataCatalogEncryptionSettings
+    Properties:
+      CatalogId: '111122223333'
+      DataCatalogEncryptionSettings:
+        EncryptionAtRest:
+          CatalogEncryptionMode: SSE-KMS
+        ConnectionPasswordEncryption:
+          ReturnConnectionPasswordEncrypted: true
+Metadata:
+  SyntheticCase:
+    Id: CF88_FP02
+    Target: Target
+    RuleId: MOOLE_CR_AWS_94
+    ExpectedResult: PASSED
+    Group: FP_challenge
+    Mechanism: Both catalog encryption components

@@ -1,0 +1,37 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Synthetic static scanner benchmark. Do not deploy.
+Resources:
+  Target:
+    Type: AWS::ElastiCache::ReplicationGroup
+    Properties:
+      ReplicationGroupDescription: Synthetic cache
+      Engine: redis
+      EngineVersion: '7.1'
+      CacheNodeType: cache.t3.small
+      NumCacheClusters: 1
+      CacheSubnetGroupName: synthetic-cache-subnets
+      TransitEncryptionEnabled:
+        Fn::If:
+        - UseUnsafe
+        - false
+        - true
+Parameters:
+  Mode:
+    Type: String
+    Default: unsafe
+    AllowedValues:
+    - safe
+    - unsafe
+Conditions:
+  UseUnsafe:
+    Fn::Equals:
+    - Ref: Mode
+    - unsafe
+Metadata:
+  SyntheticCase:
+    Id: CF71_FN05
+    Target: Target
+    RuleId: MOOLE_CR_AWS_30
+    ExpectedResult: FAILED
+    Group: FN_challenge
+    Mechanism: Parameter chooses between safe and unsafe branches
